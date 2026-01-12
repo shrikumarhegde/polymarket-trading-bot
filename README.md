@@ -34,17 +34,56 @@ pnpm dev -- --port 5174
 Dashboard: `http://localhost:5174/`  
 Follow view: `http://localhost:5174/?view=follow`
 
-## Running a Bot
+## Running a Bot (Step-by-Step)
 Only **one backend** should run at a time (port 8000).
 
+### Arb Sniper
+1) Configure `backend/.env` (at minimum):
+```
+ARB_DRY_RUN=true
+ARB_PRICE_BUFFER=50
+ARB_MOMENTUM_WINDOW_SECONDS=30
+ARB_MAX_ENTRY_PRICE=0.60
+```
+2) Run:
 ```bash
 cd backend
-./start_live.sh       # Arb Sniper (live mode)
-./start_turbo.sh      # Turbo Scalp
-./start_polystrike.sh # PolyStrike
+./start_live.sh
 ```
 
-Follow tracker (separate process, uses port 8765 by default):
+### Turbo Scalp
+1) Configure `backend/.env`:
+```
+SCALP_CANDLE_SECONDS=15
+SCALP_SIGNAL_INTERVAL_SECONDS=20
+```
+2) Run:
+```bash
+cd backend
+./start_turbo.sh
+```
+
+### PolyStrike
+1) Configure `backend/.env`:
+```
+POLYSTRIKE_ENTRY_PROB_HIGH=0.65
+POLYSTRIKE_ENTRY_PROB_LOW=0.35
+POLYSTRIKE_EDGE_TAKER=0.10
+```
+2) Run:
+```bash
+cd backend
+./start_polystrike.sh
+```
+
+### Follow Tracker (separate process, port 8765)
+1) Configure `backend/.env`:
+```
+FOLLOW_PROFILE=@0x8dxd
+FOLLOW_DURATION_SECONDS=3600
+FOLLOW_POLL_SECONDS=5
+```
+2) Run:
 ```bash
 cd backend
 ./follow_user.sh
