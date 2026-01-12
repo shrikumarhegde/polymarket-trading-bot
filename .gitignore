@@ -1,0 +1,35 @@
+# OS
+.DS_Store
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+backend/venv_live/
+
+# Node
+node_modules/
+web/node_modules/
+
+# Build
+/dist/
+/web/dist/
+
+# Logs
+*.log
+
+# Local data
+backend/follow_*.csv
+backend/trade_follow_sample.csv
+check.json
+
+# IDE
+.vscode/
+.idea/
