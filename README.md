@@ -6,7 +6,7 @@ Multi-strategy Polymarket trading bots plus a real-time monitoring UI. The goal 
 These bots can place real trades on Polygon. Start in dry run, use a dedicated wallet, and fund only what you can afford to lose.
 
 ## What’s Included
-- **Arb Sniper (legacy)** — Momentum + price-band gating. Buys Up/Down when Binance momentum crosses a buffer. Optional fast execution (market/FOK).  
+- **Arb Sniper** — Momentum + price-band gating. Buys Up/Down when Binance momentum crosses a buffer. Optional fast execution (market/FOK).  
   Start: `backend/start_live.sh`
 - **Turbo Scalp** — 15s EMA 5/8/200 cross + slope filter.  
   Start: `backend/start_turbo.sh`
@@ -39,7 +39,7 @@ Only **one backend** should run at a time (port 8000).
 
 ```bash
 cd backend
-./start_live.sh       # Arb Sniper (legacy, live mode)
+./start_live.sh       # Arb Sniper (live mode)
 ./start_turbo.sh      # Turbo Scalp
 ./start_polystrike.sh # PolyStrike
 ```
@@ -51,7 +51,7 @@ cd backend
 ```
 
 ## Strategy Details
-### Arb Sniper (legacy)
+### Arb Sniper
 - Trigger: Binance momentum over a lookback window.
 - Direction: momentum > buffer → Up, momentum < -buffer → Down.
 - Gate: best ask must be **< 0.60** (or `ARB_MAX_ENTRY_PRICE`).
